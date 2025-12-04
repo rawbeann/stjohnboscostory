@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>St. John Bosco: Father and Teacher of Youth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #f9fafb;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Hero / Title Section */
+    .hero {
+      min-height: 100vh;
+      background-image: linear-gradient(
+          rgba(0, 0, 0, 0.7),
+          rgba(0, 0, 0, 0.7)
+        ),
+        url("https://static.wixstatic.com/media/20f0a8_8eb6059a7e7f41c29c70f3937641881c~mv2.jpg/v1/fill/w_1000,h_563,al_c,q_85,usm_0.66_1.00_0.01/20f0a8_8eb6059a7e7f41c29c70f3937641881c~mv2.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.7rem, 5vw, 3.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+      color: #e5e7eb;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.9rem 2.4rem;
+      border-radius: 999px;
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.6);
+    }
+
+    .hero-button:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-button:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.5);
+    }
+
+    /* Chapter Card Grid */
+    .chapters-section {
+      padding: 3rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .chapters-heading {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .chapter-card {
+      position: relative;
+      height: 180px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.7);
+      cursor: pointer;
+    }
+
+    .chapter-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.6);
+      transition: transform 0.3s ease;
+    }
+
+    .chapter-card:hover .chapter-card-bg {
+      transform: scale(1.05);
+    }
+
+    .chapter-card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .chapter-card-title {
+      background: rgba(0, 0, 0, 0.65);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Chapters / Story Sections */
+    .chapter-section {
+      padding: 4rem 1.5rem;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chapter-inner {
+      max-width: 900px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+    }
+
+    .chapter-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .chapter-text p + p {
+      margin-top: 1rem;
+    }
+
+    .chapter-bg-1 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.9)
+        ),
+        url("https://ius-sdb.com/wp-content/uploads/2021/03/Young-Don-Bosco.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .chapter-bg-2 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.9)
+        ),
+        url("https://scontent.fmnl4-6.fna.fbcdn.net/v/t39.30808-6/555628848_24664285243198021_5167390705124623685_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=0b6b33&_nc_ohc=gGCVFTP7fnMQ7kNvwEM1dbI&_nc_oc=AdlCSETeVNkQ_c4aRUWBIC47gBOSHt7-w1-BLkBCNQYEEXYGCsQsoD9No3nQwGWn7_Pbq1wL7pnMjCVm8Cz3xenl&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&_nc_gid=reYcKwPlrbmI9L-6vVk6rw&oh=00_AfnMprSDJQ7EIUVRlZwi1bn4oObXCxVUNby8O99SeKrYUw&oe=6936CE71");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .chapter-bg-3 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.78),
+          rgba(15, 23, 42, 0.9)
+        ),
+        url("https://scontent.fmnl4-7.fna.fbcdn.net/v/t39.30808-6/504488707_706464055407539_676663913971050430_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=bt3_nAp8eTsQ7kNvwHUOsnl&_nc_oc=AdkMLF7F1btvkxuQiWYrUHwaMldL-XSJfLgXOxWZAc9Z0ngWBrjObBZmcjmx68I64aY6t1x5VY79PutJpc4Pq6UV&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=p2br332XRIxWk1EGY5mktg&oh=00_AfnZa2mvakfvaONOgNEliCNzGOtkKvhE6pAgLP87DP6RxA&oe=6936E9C5");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .chapter-bg-4 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.9)
+        ),
+        url("https://www.meisterdrucke.ie/kunstwerke/1260px/Ramon_Bofarull_-_Saint_John_Bosco_%28Giovanni_Bosco_also_says_Don_Bosco_priest_and_Italian_pedagog_-_%28MeisterDrucke-1413727%29.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .chapter-bg-5 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.9)
+        ),
+        url("https://www.infoans.org/media/k2/items/cache/ba89be74a7a94fe810d1372b56280524_XL.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .chapter-bg-6 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.9)
+        ),
+        url("https://boscocollegedimapur.in/wp-content/uploads/2022/08/Don-Bosco-Dimapur.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .chapter-bg-7 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.9)
+        ),
+        url("https://www.infoans.org/media/k2/items/cache/149dca11de7d3d0918747b3591c8584c_XL.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .chapter-bg-8 {
+      background-image: linear-gradient(
+          rgba(15, 23, 42, 0.8),
+          rgba(15, 23, 42, 0.95)
+        ),
+        url("https://images.unsplash.com/photo-1503264116251-35a269479413?fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Navigation links inside chapters */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .chapter-nav a {
+      text-decoration: underline;
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Small screens */
+    @media (max-width: 640px) {
+      .chapter-inner {
+        padding: 1.7rem 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- HERO / TITLE PAGE -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">
+        <span style="color:#FFD54F; font-weight:800; font-size:1.2em;">
+          St. John Bosco
+        </span><br>
+        <span style="color:#ffffff; font-weight:600; font-size:0.7em;">
+          Father and Teacher of Youth
+        </span>
+      </h1>
+      <p class="hero-sub">
+        St. John Bosco dedicated his life to the spiritual, moral, and human
+        formation of young people, especially the poor and abandoned. His
+        kindness, creativity, and deep faith shaped a mission that continues to
+        inspire ordinary people around the world.
+      </p>
+      <a href="#chapter-1">
+        <button class="hero-button">Start the Story</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAPTER CARDS / GRID -->
+  <section class="chapters-section">
+    <h2 class="chapters-heading">Chapters of His Story</h2>
+    <div class="chapters-grid">
+      <a href="#chapter-1" class="chapter-card">
+        <div
+          class="chapter-card-bg"
+          style="background-image: url('https://ius-sdb.com/wp-content/uploads/2021/03/Young-Don-Bosco.png');"
+        ></div>
+        <div class="chapter-card-overlay">
+          <div class="chapter-card-title">
+            <strong>1. A Boy From a Small Village</strong>
+          </div>
+        </div>
+      </a>
+
+      <a href="#chapter-2" class="chapter-card">
+        <div
+          class="chapter-card-bg"
+          style="background-image: url('https://scontent.fmnl4-6.fna.fbcdn.net/v/t39.30808-6/555628848_24664285243198021_5167390705124623685_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=0b6b33&_nc_ohc=gGCVFTP7fnMQ7kNvwEM1dbI&_nc_oc=AdlCSETeVNkQ_c4aRUWBIC47gBOSHt7-w1-BLkBCNQYEEXYGCsQsoD9No3nQwGWn7_Pbq1wL7pnMjCVm8Cz3xenl&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&_nc_gid=reYcKwPlrbmI9L-6vVk6rw&oh=00_AfnMprSDJQ7EIUVRlZwi1bn4oObXCxVUNby8O99SeKrYUw&oe=6936CE71');"
+        ></div>
+        <div class="chapter-card-overlay">
+          <div class="chapter-card-title">
+            <strong>2. The Child Who Made Other Children Smile</strong>
+          </div>
+        </div>
+      </a>
+
+      <a href="#chapter-3" class="chapter-card">
+        <div
+          class="chapter-card-bg"
+          style="background-image: url('https://scontent.fmnl4-7.fna.fbcdn.net/v/t39.30808-6/504488707_706464055407539_676663913971050430_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=bt3_nAp8eTsQ7kNvwHUOsnl&_nc_oc=AdkMLF7F1btvkxuQiWYrUHwaMldL-XSJfLgXOxWZAc9Z0ngWBrjObBZmcjmx68I64aY6t1x5VY79PutJpc4Pq6UV&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=p2br332XRIxWk1EGY5mktg&oh=00_AfnZa2mvakfvaONOgNEliCNzGOtkKvhE6pAgLP87DP6RxA&oe=6936E9C5');"
+        ></div>
+        <div class="chapter-card-overlay">
+          <div class="chapter-card-title">
+            <strong>3. Dreams Bigger Than Poverty</strong>
+          </div>
+        </div>
+      </a>
+
+      <a href="#chapter-4" class="chapter-card">
+        <div
+          class="chapter-card-bg"
+          style="background-image: url('https://www.meisterdrucke.ie/kunstwerke/1260px/Ramon_Bofarull_-_Saint_John_Bosco_%28Giovanni_Bosco_also_says_Don_Bosco_priest_and_Italian_pedagog_-_%28MeisterDrucke-1413727%29.jpg');"
+        ></div>
+        <div class="chapter-card-overlay">
+          <div class="chapter-card-title">
+            <strong>4. Turin: A City Full of Lost and Forgotten Boys</strong>
+          </div>
+        </div>
+      </a>
+
+      <a href="#chapter-5" class="chapter-card">
+        <div
+          class="chapter-card-bg"
+          style="background-image: url('https://www.infoans.org/media/k2/items/cache/ba89be74a7a94fe810d1372b56280524_XL.jpg');"
+        ></div>
+        <div class="chapter-card-overlay">
+          <div class="chapter-card-title">
+            <strong>5. The First Oratory: A Place of Welcome, Play, and Prayer</strong>
+          </div>
+        </div>
+      </a>
+
+      <a href="#chapter-6" class="chapter-card">
+        <div
+          class="chapter-card-bg"
+          style="background-image: url('https://boscocollegedimapur.in/wp-content/uploads/2022/08/Don-Bosco-Dimapur.jpg');"
+        ></div>
+        <div class="chapter-card-overlay">
+          <div class="chapter-card-title">
+            <strong>6. Threats, Hardships, and Miracles</strong>
+          </div>
+        </div>
+      </a>
+
+      <a href="#chapter-7" class="chapter-card">
+        <div
+          class="chapter-card-bg"
+          style="background-image: url('https://www.infoans.org/media/k2/items/cache/149dca11de7d3d0918747b3591c8584c_XL.jpg');"
+        ></div>
+        <div class="chapter-card-overlay">
+          <div class="chapter-card-title">
+            <strong>7. A Family Called the Salesians</strong>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1 -->
+  <section id="chapter-1" class="chapter-section chapter-bg-1">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">1. A Boy From a Small Village</h2>
+      <div class="chapter-text">
+        <p>
+          Giovanni “John” Bosco was born in a small farming village in Italy.
+          His family was poor, and when he was just two years old, his father
+          died. His mother, Mama Margarita, raised their three sons alone.
+        </p>
+        <p>
+          Their life was simple and difficult, but it was full of faith. John
+          helped in the fields, cared for animals, and did many chores from a
+          young age. Even in this humble beginning, he carried a quiet dream in
+          his heart—a dream that God was calling him to something special.
+        </p>
+        <p>
+          That small, poor home became the starting point of a story that would
+          later touch the lives of millions of young people around the world.
+        </p>
+      </div>
+      <div class="chapter-nav">
+        <span></span>
+        <a href="#chapter-2">Next: The Child Who Made Other Children Smile →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section id="chapter-2" class="chapter-section chapter-bg-2">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">2. The Child Who Made Other Children Smile</h2>
+      <div class="chapter-text">
+        <p>
+          As a young boy, John had a special gift: he knew how to make people
+          happy. He watched performers at fairs and tried to copy their tricks.
+          Soon, he was doing simple magic, juggling stones, and putting on
+          little shows for children in the village.
+        </p>
+        <p>
+          The children loved gathering around him. They laughed, clapped, and
+          forgot their worries for a moment. But for John, fun was never just
+          about entertainment. After his shows, he often invited the children to
+          pray or listen to a short story about God.
+        </p>
+        <p>
+          In a very natural way, he was already learning how to reach young
+          hearts—with joy, kindness, and faith woven together.
+        </p>
+      </div>
+      <div class="chapter-nav">
+        <a href="#chapter-1">← Previous: A Boy From a Small Village</a>
+        <a href="#chapter-3">Next: Dreams Bigger Than Poverty →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section id="chapter-3" class="chapter-section chapter-bg-3">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">3. Dreams Bigger Than Poverty</h2>
+      <div class="chapter-text">
+        <p>
+          As he grew older, John felt a strong desire to become a priest. But
+          there was a big problem: school was expensive, and his family was very
+          poor. Many people in his situation would have given up, but John did
+          not.
+        </p>
+        <p>
+          He worked every job he could find—farmer, tailor, baker, carpenter—
+          just to earn enough money for books and tuition. He walked long
+          distances, sometimes in bad weather, just to attend classes. He
+          studied at night after a full day of work.
+        </p>
+        <p>
+          His life reminds us that poverty can make things difficult, but it
+          does not have to destroy our dreams. With faith, effort, and the help
+          of others, John slowly moved closer to the future he felt God was
+          calling him to.
+        </p>
+      </div>
+      <div class="chapter-nav">
+        <a href="#chapter-2">← Previous: The Child Who Made Other Children Smile</a>
+        <a href="#chapter-4">Next: Turin: A City Full of Lost and Forgotten Boys →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section id="chapter-4" class="chapter-section chapter-bg-4">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">4. Turin: A City Full of Lost and Forgotten Boys</h2>
+      <div class="chapter-text">
+        <p>
+          When John finally became a priest, he moved to the busy city of Turin.
+          There he saw something that deeply troubled him. Many young boys were
+          living on the streets or working long hours in dangerous factories.
+          Some had been taken to jail for small crimes.
+        </p>
+        <p>
+          These boys were far from their families, far from love, and far from
+          faith. John realized they were not “bad kids.” They were simply young
+          people who had no one to guide them, protect them, or believe in them.
+        </p>
+        <p>
+          Seeing their suffering, he felt that God was asking him to do more
+          than just preach in a church. God was inviting him to walk with these
+          forgotten boys in their daily struggles.
+        </p>
+      </div>
+      <div class="chapter-nav">
+        <a href="#chapter-3">← Previous: Dreams Bigger Than Poverty</a>
+        <a href="#chapter-5">Next: The First Oratory: A Place of Welcome, Play, and Prayer →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5 -->
+  <section id="chapter-5" class="chapter-section chapter-bg-5">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">5. The First Oratory: A Place of Welcome, Play, and Prayer</h2>
+      <div class="chapter-text">
+        <p>
+          John began inviting the boys he met to gather on Sundays. He offered
+          them a place where they could play games, relax, eat, and learn
+          together. He taught them about God in a way they could understand and
+          helped them see their value as sons of God.
+        </p>
+        <p>
+          This simple place became known as the first “Oratory.” It was not
+          fancy. It was often crowded and noisy. At times, they had to move
+          because neighbors complained about the boys and the commotion.
+        </p>
+        <p>
+          But for the boys, the Oratory was a home. It was the one place where
+          they were welcomed, listened to, and loved. There, they began to
+          discover that their lives could change.
+        </p>
+      </div>
+      <div class="chapter-nav">
+        <a href="#chapter-4">← Previous: Turin: A City Full of Lost and Forgotten Boys</a>
+        <a href="#chapter-6">Next: Threats, Hardships, and Miracles →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6 -->
+  <section id="chapter-6" class="chapter-section chapter-bg-6">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">6. Threats, Hardships, and Miracles</h2>
+      <div class="chapter-text">
+        <p>
+          Not everyone supported Don Bosco’s work. Some people thought the boys
+          he helped were troublemakers. Others were suspicious of his growing
+          influence. Authorities sometimes questioned him, and at one point,
+          someone even tried to take his life.
+        </p>
+        <p>
+          In the middle of these trials, Don Bosco stayed calm and trusted God.
+          He believed that as long as he was doing God’s will, God would protect
+          him. Many times, he experienced moments of protection and timing that
+          felt nothing short of miraculous.
+        </p>
+        <p>
+          His courage gave strength to the boys. They saw in him not just a
+          priest, but a father who would not abandon them, even when things
+          became difficult or dangerous.
+        </p>
+      </div>
+      <div class="chapter-nav">
+        <a href="#chapter-5">← Previous: The First Oratory</a>
+        <a href="#chapter-7">Next: A Family Called the Salesians →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 7 -->
+  <section id="chapter-7" class="chapter-section chapter-bg-7">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">7. A Family Called the Salesians</h2>
+      <div class="chapter-text">
+        <p>
+          As Don Bosco’s mission grew, many young men were inspired by his
+          example. They wanted to join him in serving the youth. Together, they
+          formed a new religious family: the Salesians, named after St. Francis
+          de Sales, a saint known for his gentleness and kindness.
+        </p>
+        <p>
+          The Salesians dedicated themselves to helping young people, especially
+          those who were poor, abandoned, or at risk. They ran schools,
+          workshops, and youth centers, always using Don Bosco’s approach of
+          reason, religion, and loving-kindness.
+        </p>
+        <p>
+          Today, the Salesians work all over the world, including in the
+          Philippines. Everywhere they go, they try to keep Don Bosco’s heart
+          alive: a heart that believes every young person is loved by God and
+          deserves patience, guidance, and hope.
+        </p>
+        <p>
+          Don Bosco once said, “It is not enough that the young are loved; they
+          must know that they are loved.” His life is a reminder that small acts
+          of love, repeated faithfully, can change the future of the youth and
+          the future of the world.
+        </p>
+      </div>
+      <div class="chapter-nav">
+        <a href="#chapter-6">← Previous: Threats, Hardships, and Miracles</a>
+        <a href="#reflection">Next: Final Learning and Reflection →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL REFLECTION / CONCLUSION -->
+  <section id="reflection" class="chapter-section chapter-bg-8">
+    <div class="chapter-inner">
+      <h2 class="chapter-title">Final Learning and Reflection</h2>
+      <div class="chapter-text">
+        <p>
+          After learning about the life of St. John Bosco, there is a realization that
+          genuine love for the youth requires patience, understanding, and a
+          willingness to walk with people in their struggles. His story shows
+          that real change does not come from harsh rules or fear, but from
+          kindness, guidance, and presence.
+        </p>
+        <p>
+          St. John Bosco’s way of education, using reason, faith, and
+          loving-kindness, gives a reminder that spirituality should always be lived
+          out through compassion. He treated every young person not as a
+          problem to fix, but as a person to guide with care and respect. This
+          challenges me to look at the people around me with the same mercy and
+          hope.
+        </p>
+        <p>
+          In the end, Don Bosco teaches us that holiness can be found in small,
+          everyday acts of love, compassion and kindness towards one another. We are invited to become more patient, to listen
+          more, and to be a source of encouragement especially to the young. In
+          our own simple ways, we can continue his mission by helping others feel
+          that they are seen, important, and truly loved.
+        </p>
+        <hr style="border:0; border-top:1px solid #4b5563; margin:24px 0;">
+       </div>
+      <div class="chapter-nav">
+        <a href="#chapter-7">← Back to Chapter 7</a>
+        <a href="#top">Back to Top Page ↑</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
